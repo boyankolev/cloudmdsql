@@ -1,0 +1,9 @@
+T1(a int, b string)@DB1 =
+(SELECT R.a, S.b FROM R, S WHERE R.id = S.id AND q <> 'ab')
+
+T2(a int, c int)@DB2 = {* native query/code goes here *}
+
+SELECT T1.a, b, c
+FROM T1 JOIN T2 ON T1.a = T2.a
+WHERE T2.c < 100
+

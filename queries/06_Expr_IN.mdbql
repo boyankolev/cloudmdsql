@@ -1,0 +1,13 @@
+-- Expressions: IN , IN (SELECT ...)
+-- notice that SELECT * works only on CQE sub-SELECTs
+
+T1( a int, b string )@db1 = (
+  SELECT a, b FROM T1
+  WHERE b IN ('a', 'b', 'c')
+     OR a IN (SELECT a FROM T1 WHERE b = 'z')
+)
+
+SELECT * FROM T1
+WHERE b IN ('a', 'b', 'c')
+   OR a IN (SELECT a FROM T1 WHERE b = 'z')
+

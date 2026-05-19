@@ -1,0 +1,13 @@
+-- Expressions: arrays and dictionaries
+-- typed values and dereferencing
+
+T1(a int, b int)@db1 = {* native_query() *}
+
+T2(a array, b dictionary) = (
+  SELECT [1, a+b, {'sum': a+b, 'diff': a-b}]
+       , {'v': [a, b], 'mult': a*b, 'div': a/b}
+  FROM T1
+)
+
+SELECT a[0], a[2]['sum'], b['mult'], b['v'][1] FROM T2
+

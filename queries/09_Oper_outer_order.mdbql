@@ -1,0 +1,12 @@
+-- Operators: outer JOIN + join order
+
+T1(a int, b string)@db1 =
+(SELECT R.a, S.b FROM R, S WHERE R.id = S.id AND q <> 'ab')
+
+T2(a int, c int)@DB2 = {* native query/code goes here *}
+
+T3(a int, d int)@DB3 = {* native query/code goes here *}
+
+SELECT *
+FROM T1 RIGHT JOIN (T2 LEFT JOIN T3 ON T2.a = T3.a) ON T1.a = T2.c
+

@@ -1,0 +1,14 @@
+-- Operators: ORDER BY + LIMIT
+-- integer constants in order list are rewritten to
+-- their corresponding expression from the select list
+
+T1(a int, b int, c string WITHPARAMS rowcount int)@db1 = (
+  SELECT a, a+b, c FROM T1
+  ORDER BY a, 2 desc
+  LIMIT $rowcount
+)
+
+SELECT a, a+b, c FROM T1(20)
+ORDER BY a, 2 desc
+LIMIT 10
+

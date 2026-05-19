@@ -1,0 +1,17 @@
+-- Expressions: CASE, IS [NOT] NULL
+
+T1( a int, b int, c string )@db1 = (
+  SELECT CASE WHEN c IS NULL THEN a ELSE b END as X,
+         CASE a WHEN 0 THEN 'zero'
+                WHEN -1 THEN 'negative'
+                WHEN 1 THEN 'positive' END as Y,
+         c
+  FROM T1
+)
+
+SELECT CASE WHEN c IS NULL THEN a ELSE b END as X,
+       CASE a WHEN 0 THEN 'zero'
+              WHEN -1 THEN 'negative'
+              WHEN 1 THEN 'positive' END as Y
+FROM T1
+

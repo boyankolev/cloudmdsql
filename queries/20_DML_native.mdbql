@@ -1,0 +1,14 @@
+-- Data manipulation: native named actions
+
+A1(WITHPARAMS value int, key string)@db1 = {*
+  UPDATE tbl SET v = ? WHERE k = ?
+*}
+
+A2(WITHPARAMS key string, value1 int, value2 int)@db2 = {*
+  INSERT INTO tbl VALUES ( ?, ?, ? )
+*}
+
+EXECUTE A1($2, $1)
+
+EXECUTE A2($1, $2, $2)
+

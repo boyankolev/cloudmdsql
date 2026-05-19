@@ -1,0 +1,12 @@
+-- Programmability: nested queries
+
+T1(a int, c int)@db1 = {* native query/code goes here *}
+
+T1_AGG(a int, sum_c int) = (
+  SELECT a, SUM(c) FROM T1
+  GROUP BY a
+)
+
+SELECT T1.*, T1_AGG.sum_c
+FROM T1 JOIN T1_AGG ON T1.a = T1_AGG.a
+

@@ -1,0 +1,14 @@
+-- Expressions: LIKE, BETWEEN, CAST
+
+T1( a int, b int, c string, d string )@db1 = (
+  SELECT CAST( c AS timestamp ), b, c, d
+  FROM T1
+  WHERE a BETWEEN 0 AND b
+    AND c LIKE d || '%'
+)
+
+SELECT CAST( c AS timestamp )
+FROM T1
+WHERE a BETWEEN 0 AND b
+  AND c LIKE d || '%'
+

@@ -1,0 +1,7 @@
+-- Syntax: query starts with SELECT
+-- alias is no longer needed at the end of the main SELECT
+
+SELECT * FROM T1
+
+T1( a int, b string )@db1 = {* native query *}
+

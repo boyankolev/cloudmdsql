@@ -1,0 +1,28 @@
+-- Use case example
+
+scientists( name string, aff string )@DB1 = (
+  SELECT name, affiliation FROM scientists
+)
+
+pubs( id int, title string, author string )@DB2 = (
+  SELECT id, title, author FROM publications
+)
+revs( p_id int, reviewer string, review_date timestamp )@DB2 = (
+  SELECT p_id, reviewer, date FROM reviews
+)
+
+friendships( person1 string, person2 string, friendship string
+             JOINED ON person1, person2 )@DB3 =
+{*
+  for (p1, p2) in CloudMdsQL.outer:
+    sp = graph.FindShortestPathByName( p1, p2, max_hops=2)
+    if sp.exists():
+      yield (p1, p2, 'friend' + '-of-friend' * sp.get_cost())
+*}
+
+SELECT p.id, p.author, r.reviewer, p.title, f.friendship
+FROM scientists s JOIN BIND pubs p ON s.name = p.author
+  JOIN BIND revs r ON p.id = r.p_id
+  JOIN BIND friendships f ON p.author = f.person1 AND r.reviewer = f.person2
+WHERE r.review_date BETWEEN '2013-01-01' AND '2013-12-31' AND s.aff = 'INRIA'
+

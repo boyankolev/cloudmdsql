@@ -1,0 +1,14 @@
+-- Programmability: parameters
+
+T1( a string  WITHPARAMS b string)@python = {* yield ( b ) *}
+
+T2( a string  WITHPARAMS b string)@db1 = (
+  SELECT a FROM tbl WHERE b = $b
+)
+
+T3( a string  WITHPARAMS b string) = (
+  SELECT a FROM T1( $b )
+)
+
+SELECT * FROM T2( $1 ), T3( $2 ) WHERE T2.a = T3.a
+

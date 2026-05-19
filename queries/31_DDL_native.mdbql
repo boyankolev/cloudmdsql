@@ -1,0 +1,10 @@
+-- Data definition: CREATE native named table
+
+T1(id int, y string WITHPARAMS a int JOINED ON id)@DB2 =
+{*
+  for id in CloudMdsQL.a_id:
+    yield ( id, get_y(id) )
+*}
+
+CREATE T1
+

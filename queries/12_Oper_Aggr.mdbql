@@ -1,0 +1,12 @@
+-- Operators: Aggregation w/o GROUP BY
+
+T1(a int, b int, c string)@db1 = (
+  SELECT sum(a), count(c), count(*)
+  FROM T1
+  HAVING max(b) < 100
+)
+
+SELECT sum(a), count(c), count(*)
+FROM T1
+HAVING max(b) < 100
+

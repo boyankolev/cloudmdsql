@@ -1,0 +1,13 @@
+-- Operators: JOIN + nested selects
+-- notice that SELECT *, t1.* works only on CQE sub-SELECTs
+
+T1( a int, b int, c string )@db1 = (
+  SELECT t1.a, t1.b, t2.c
+  FROM T1 JOIN (SELECT b, c FROM T1 WHERE a = 0) t2
+    ON t1.a = t2.b
+)
+
+SELECT t1.*, t2.c
+FROM T1 JOIN (SELECT * FROM T1 WHERE a = 0) t2
+  ON t1.a = t2.b
+

@@ -1,0 +1,19 @@
+-- Programmability: IN named_table_function
+
+T0(a string, b int WITHPARAMS x string)@db0 = (
+  SELECT a, b FROM tbl WHERE id = $x
+)
+
+-- Note: the call must be invariant
+-- when invoked from a datastore subquery
+
+T1(a string, b int)@db1 = (
+  SELECT a, b FROM tbl WHERE [c, d] IN T0('abc')
+)
+
+T2(a string, b int) = (
+  SELECT * FROM T1 WHERE a IN T0(a)
+)
+
+SELECT * FROM T2
+

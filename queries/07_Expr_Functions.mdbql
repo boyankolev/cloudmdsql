@@ -1,0 +1,11 @@
+-- Expressions: Arbitrary functions
+-- Note: functions must be available in the CQE (Derby)
+
+T1( a int, b timestamp )@db1 = (
+  SELECT row_number(), timestampadd('minute', 5, b)
+  FROM T1
+)
+
+SELECT row_number(), timestampadd('minute', 5, b)
+FROM T1
+

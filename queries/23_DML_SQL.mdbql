@@ -1,0 +1,31 @@
+-- Data manipulation: SQL named actions
+
+T1(a int, b string, c string WITHPARAMS x int)@db1 = {*
+  native_query()
+*}
+T2(a int WITHPARAMS x int) = ( SELECT a FROM T1($x) )
+
+A0(WITHPARAMS x int, y string)@db1 = (
+  INSERT INTO tbl(a, b, c) VALUES ($x, $y, 'c')
+)
+A1(WITHPARAMS x int)@db2 = (
+  INSERT T1($x) INTO tbl (a, b, c)
+)
+A2(WITHPARAMS x int)@db3 = (
+  UPDATE tbl SET a = T2($x) WHERE a > $x
+)
+A3(WITHPARAMS x int)@db4 = (
+  DELETE FROM tbl WHERE c IN T2($x)
+)
+
+A4(REFERENCING A0, A1, A2, A3) = {*
+  for x in range(1, 100):
+    CloudMdsQL.A0(x, 'b')
+    CloudMdsQL.A1(x)
+    CloudMdsQL.A2(x)
+    CloudMdsQL.A3(x)
+*}
+
+EXECUTE A1(0)
+EXECUTE A4
+

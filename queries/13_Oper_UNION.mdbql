@@ -1,0 +1,16 @@
+-- Operators: UNION [ALL]
+
+T1(a int, d string)@db1 = {* native query/code goes here *}
+
+T2(a int, c string)@db2 = {* native query/code goes here *}
+
+T3(a int, b string)@db3 = (
+  SELECT a, d FROM T1 UNION
+  SELECT a, c FROM T2 UNION ALL
+  SELECT a, b FROM T3
+)
+
+SELECT a, d FROM T1 UNION
+SELECT a, c FROM T2 UNION ALL
+SELECT a, b FROM T3
+

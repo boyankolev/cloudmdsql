@@ -1,0 +1,18 @@
+-- Optimization: bind join for native queries
+
+A(id int, x int)@DB1 = ( SELECT a.id, a.x FROM a )
+
+-- if REFERENCING OUTER AS is not used,
+-- the default outer table is named "outer"
+
+B(id int, y int JOINED ON id
+     REFERENCING OUTER AS a_id)@DB2 =
+{*
+  for id in CloudMdsQL.a_id:
+    yield ( id, get_y(id) )
+*}
+
+SELECT a.x, b.y
+FROM a JOIN BIND b ON a.id = b.id
+
+

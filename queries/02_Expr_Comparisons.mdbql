@@ -1,0 +1,12 @@
+-- Expressions: comparisons
+
+T1( a int, b string )@db1 = (
+  SELECT a, b FROM T1
+  WHERE a > 10 AND b = 'object'
+     OR a <= -10 AND b <> 'object'
+)
+
+SELECT a, b FROM T1
+WHERE a > 10 AND b = 'object'
+   OR a <= -10 AND b <> 'object'
+

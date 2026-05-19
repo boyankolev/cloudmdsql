@@ -1,0 +1,12 @@
+-- Data manipulation: batch updates with SQL
+
+T1(key string, value int)@db1 = {* native_query() *}
+
+A1(WITHPARAMS value int, key string)@db2 = {*
+  UPDATE tbl SET v = ? WHERE k = ?
+*}
+
+T2(dummy object) = ( SELECT A1(value, key) FROM T1 )
+
+EXECUTE T2
+

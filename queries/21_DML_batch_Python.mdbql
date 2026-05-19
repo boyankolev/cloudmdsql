@@ -1,0 +1,16 @@
+-- Data manipulation: batch updates with Python
+
+T1(key string, value int)@db1 = {* native_query() *}
+
+A1(WITHPARAMS value int, key string)@db2 = {*
+  UPDATE tbl SET v = ? WHERE k = ?
+*}
+
+A2(REFERENCING T1, A1) = {*
+  for (k, v) in CloudMdsQL.T1:
+    CloudMdsQL.A1(v, k)
+*}
+
+EXECUTE A2
+
+

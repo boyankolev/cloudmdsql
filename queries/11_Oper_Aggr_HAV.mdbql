@@ -1,0 +1,16 @@
+-- Operators: group by expressions + HAVING
+
+T1(a int, b int, c string)@db1 = (
+  SELECT a * b, max(a + b), count(*)
+  FROM T1
+  WHERE b < 200
+  GROUP BY a * b
+  HAVING count(*) > 10
+)
+
+SELECT a * b, max(a + b), count(*)
+FROM T1
+WHERE b < 200
+GROUP BY a * b
+HAVING count(*) > 10
+

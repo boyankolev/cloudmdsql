@@ -1,0 +1,15 @@
+-- Operators: UNION + ORDER BY + LIMIT
+-- notice: ORDER BY on UNION contains only position numbers
+
+T1(a int, c string)@db1 = {* native query/code goes here *}
+
+T2(a int, b string)@db1 = (
+  SELECT a, c FROM T1 UNION SELECT a, b FROM T2
+  ORDER BY 2 desc
+  LIMIT 5
+)
+
+SELECT a, c FROM T1 UNION SELECT a, b FROM T2
+ORDER BY 2 desc
+LIMIT 5
+

@@ -1,0 +1,12 @@
+-- Programmability: array-valued scalar functions
+
+T0(a string, b int WITHPARAMS key string)@hbase = {*
+	get 'TBL', $key, {COLUMNS => ['FAMILY']}
+*}
+
+T1(a string, b int)@db1 = {* native_query() *}
+
+-- elements can be referenced both by name and position:
+
+SELECT T0(a).b, T0(a)[0], b FROM T1
+

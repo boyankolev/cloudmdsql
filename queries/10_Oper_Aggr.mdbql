@@ -1,0 +1,15 @@
+-- Operators: Aggregation
+-- supported aggregates: sum, avg, min, max, count, count(*)
+
+T1(a int, b int, c int)@db1 = (
+  SELECT a, b, count(*)
+  FROM T1
+  WHERE b < 200
+  GROUP BY b, a
+)
+
+SELECT a, b, count(*)
+FROM T1
+WHERE b < 200
+GROUP BY b, a
+

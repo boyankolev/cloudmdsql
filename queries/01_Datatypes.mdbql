@@ -1,0 +1,11 @@
+-- Datatypes and constants
+
+T1( a bool, b int, bl long, c float, d string, hex binary,
+    e_date date, e_datetime timestamp ) =
+(
+  SELECT true, 8, 9876543210, -5.76, 'object', H'1BADF00D',
+    T'2015-06-29', T'2015-06-29 13:45:05'
+)
+
+SELECT * FROM T1
+

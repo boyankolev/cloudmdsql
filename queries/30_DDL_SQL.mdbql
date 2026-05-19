@@ -1,0 +1,8 @@
+-- Data definition: CREATE SQL named table
+
+T1(id int, y string)@DB1 = (
+  SELECT id, y FROM tbl
+)
+
+CREATE T1
+

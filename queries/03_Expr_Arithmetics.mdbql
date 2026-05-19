@@ -1,0 +1,10 @@
+-- Expressions: arithmetics, concatenation
+
+T1( a int, b int, c string )@db1 = (
+  SELECT a * 5.6 - (b / -7 + 35), b, c || 'object'
+  FROM T1
+)
+
+SELECT a * 5.6 - (b / -7 + 35), c || 'object'
+FROM T1
+
